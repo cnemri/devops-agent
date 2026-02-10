@@ -5,31 +5,20 @@ A hierarchical, modular AI agent system for DevOps troubleshooting.
 ## Project Structure
 
 ```
-devops_agent/                    # Root Agent (Supervisor)
-├── agent.py                     # Root agent definition
-├── prompts.py                   # Supervisor instructions
-├── tools.py                     # Root-level tools (if any)
-├── __init__.py
-├── requirements.txt
-├── .env.example
-├── run_demo.py
+devops_agent/                    # Source code root
+├── devops_agent/                # Main package
+│   ├── agent.py                 # Root agent definition
+│   ├── prompts.py               # Supervisor instructions
+│   ├── tools.py                 # Shared tools
+│   └── sub_agents/              # Specialist agents
+│       ├── gke_expert/          # Kubernetes expert (MCP)
+│       ├── snow_expert/         # ServiceNow expert (MCP)
+│       ├── logging_expert/      # Cloud Logging expert (Tool-based)
+│       └── github_expert/       # GitHub & CI/CD expert (MCP)
 │
-└── sub_agents/                  # Sub-agents folder
-    ├── __init__.py
-    │
-    ├── gke_expert/              # GKE Specialist
-    │   ├── __init__.py
-    │   ├── agent.py
-    │   ├── tools.py             # GKE Remote MCP
-    │   ├── prompts.py
-    │   └── sub_agents/          # (Future: nested sub-agents)
-    │
-    └── snow_expert/             # ServiceNow Specialist
-        ├── __init__.py
-        ├── agent.py
-        ├── tools.py             # SNOW SSE MCP
-        ├── prompts.py
-        └── sub_agents/          # (Future: nested sub-agents)
+├── pyproject.toml               # Project configuration (uv)
+├── uv.lock                      # Dependency lockfile
+└── README.md
 ```
 
 ## Pattern
