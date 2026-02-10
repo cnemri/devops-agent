@@ -1,0 +1,11 @@
+# devops_agent/.gitignore
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.adk/
+.pytest_cache/
+*.log
+.coverage
+htmlcov/
